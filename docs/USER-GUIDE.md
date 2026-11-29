@@ -19,7 +19,7 @@ half a frame up, a quarter of a second after a kick. The comb of fine lines at t
 narrower than the punch, so it's been lowered to exactly the height the punch's opening
 predicts; the block at the bottom right throws its shadow away from the lamp.*
 
-> **Before you rely on this:** released at **v0.1.1**, and still early days. The physics is measured
+> **Before you rely on this:** this is **v0.1.2**, and still early days. The physics is measured
 > rather than asserted, by a harness that drives the real plugin class and reads each claim back
 > out of the picture it made, at two rasters: five planes of known slope under five lamps read
 > the inverse-square Lambert law at every pixel and channel to 1.8e-7 against a tolerance derived
@@ -29,10 +29,12 @@ predicts; the block at the bottom right throws its shadow away from the lamp.*
 > min(H, d²/2R) tall and a wider one keeps its height; the lamp's period, read from its position
 > in the picture over six seconds, is 2π√(L/g) with the large-angle correction to 4 parts in 10⁵,
 > and its decay matches the stated Q; and seventeen faults put in on purpose are shown to make
-> those checks fail. All 20 controls are shown to change the picture. It has **never been loaded
-> into Resolume on macOS** (the one host it's run in is the fleet's own test host, `oxbow`, for
-> 120 frames), and **no audio has ever reached it** outside the harness's synthetic spectra.
-> On Windows, a build of this source loads, registers and renders in Resolume Arena 7.27.1, with every control matching what the plugin declares, on software rendering (win-lab, Mesa llvmpipe, no GPU), so that says nothing about a GPU. Cord Length, Damping and Swing couldn't be shown acting there, because the gate's picture is a still and it never presses Kick, and a pendulum nobody pushes hangs still; the harness's `--pendulum` check measures all three from the picture.
+> those checks fail. All 20 controls are shown to change the picture. On macOS, Resolume has
+> only driven v0.1.2 through Arena's REST API: it loads in Arena 7.29, and its six presets are
+> listed, each recalls exactly, and each was drawn there as a still on a test picture, never
+> watched moving. The fleet's own test host, `oxbow`, has run it for 120 frames. **No audio has
+> ever reached it** outside the harness's synthetic spectra.
+> On Windows, a build of v0.1.0's source loads, registers and renders in Resolume Arena 7.27.1, with every control matching what the plugin declares, on software rendering (win-lab, Mesa llvmpipe, no GPU), so that says nothing about a GPU. Cord Length, Damping and Swing couldn't be shown acting there, because the gate's picture is a still and it never presses Kick, and a pendulum nobody pushes hangs still; the harness's `--pendulum` check measures all three from the picture. v0.1.2 on Windows: WINDOWS_PENDING.
 > Try it on a spare layer before you put it in a show.
 >
 > This codebase was created with AI assistance, directed and reviewed by a human author.
@@ -232,6 +234,17 @@ once. It's **primed** on the first frame and after every clock jump, so a clip t
 music doesn't start with a kick. Nobody has measured what Resolume's bins carry, so the threshold
 and the gain are stated, not tuned against a host; see Known limits.
 
+Resolume draws each frame more than once, for its preview, its output and its thumbnails, at the
+same time. From v0.1.2 only the first draw of a moment moves the lamp or listens to the music, so
+each beat kicks once however many times the frame is drawn. Before, a falling hit could kick the
+lamp again on a later draw of the same frame.
+
+For the first few frames after it loads, the plugin runs on its own steady clock while it works out
+whether the host counts time in seconds or milliseconds, then it switches to the host's. From
+v0.1.2 that switch is one ordinary frame, and the swing in those first frames no longer depends on
+how many previews and outputs are open. Before, the switch could throw a swinging lamp up to half
+a second ahead, or drop a beat that landed on that frame.
+
 ---
 
 ## The Output group
@@ -242,6 +255,45 @@ clip as it arrived. The pendulum keeps swinging underneath whatever Mix says.
 **Show Height:** off by default. A diagnostic: the worked height field as grey, black at zero and
 white at Depth, after Smooth and the punch. Use it to see exactly what the punch has formed and
 what it's flattened.
+
+---
+
+## Presets in Resolume's preset menu
+
+From v0.1.2, Resolume's own preset menu, the dropdown at the top of the effect's panel, has six
+presets for SW Repousse. Repousse has no Preset control of its own, so all six are Arena-only.
+Each sets the Sheet and Lamp groups and the Pendulum group's Cord Length, Damping and Swing, and
+every one has Shadows at full strength:
+
+- **Raking Brass**: brass under a low lamp from the far left, at (0.08, 0.55) and 0.36 frame
+  heights up, so every ridge rakes a long shadow across the sheet. Depth 19 px, a 4 px punch,
+  Intensity 0.9.
+- **Silver Coin**: shallow silver, Depth 10 px under a fine 2 px punch, lit from above: the lamp
+  in the middle at (0.5, 0.65), a whole frame height up, Intensity 0.6, Patina 0.35.
+- **Old Gold**: deep, broad, heavily patinated gold. Depth 32 px under an 8 px punch, Smooth σ
+  1.5 px, Roughness 0.6, Patina 0.9, Intensity 1.1.
+- **Painted Tin**: Colour on **Clip**, so the clip is the paint and Metal has no effect. Depth 13
+  px, a 3 px punch, Roughness 0.4, brighter ambient (0.25) and Intensity 1.2, with the lamp over
+  its default spot at (0.3, 0.75), 0.6 frame heights up.
+- **Long Cord Steel**: steel on a **2 m cord**, a 2.8 s period, with light damping (ζ 0.02, Q 25)
+  and a smaller swing (0.9 rad/s), so a kick sends the lamp on a long, slow, lasting swing. Depth
+  16 px, a 4 px punch, the lamp in the middle at (0.5, 0.6), Intensity 1.2.
+- **Debossed Copper**: copper with **Invert** on, so the picture is pressed into the sheet rather
+  than raised from it. Depth 22 px, a 5 px punch, Patina 0.75, Intensity 1.
+
+The other five keep the default cord (0.5 m, a 1.42 s period), Damping (ζ 0.05, Q 10) and Swing
+(1.2 rad/s). Cord Length, Damping and Swing only show once the lamp is kicked, by Kick or by the
+music: a lamp nobody pushes hangs still. `presets/arena.json`, in the source, has the exact names
+and values; the Sheet, Lamp and Pendulum sections above say what each value does.
+
+There's nothing to install. The first time Arena or Avenue loads Repousse, it writes them into
+`Documents/Resolume Arena/Presets/Video Effects/SW Repousse/` (Avenue's own folders in Avenue)
+before Resolume reads that folder, so they're there on the first launch. Loaded anywhere but
+Resolume, it writes nothing. They leave **Kick** (a button), the **Audio** routing, **Mix**,
+**Show Height** (a diagnostic view) and Arena's own Opacity alone. Repousse only replaces a preset
+it wrote and you haven't changed: edit one and yours stays, delete one and it stays gone. Delete
+the whole `SW Repousse` folder to get them all back, or set the environment variable
+`STOATWORKS_ARENA_PRESETS=off` to stop it writing anything.
 
 ---
 
@@ -275,12 +327,13 @@ after a warm-up, `glFinish` both sides, on a GPU shared with other work:
 
 | | ms/frame | % of a 60 fps frame | with Punch Radius 16 px |
 | --- | --- | --- | --- |
-| 1280 × 720 | 0.31 | 1.8% | 0.55 |
-| 1920 × 1080 | 0.51 | 3.1% | 1.21 |
-| 3840 × 2160 | 2.61 | 15.7% | 5.38 |
+| 1280 × 720 | 0.23 | 1.4% | 0.56 |
+| 1920 × 1080 | 0.52 | 3.1% | 1.22 |
+| 3840 × 2160 | 2.65 | 15.9% | 5.47 |
 
-The punch's cost is its radius: ⌊R⌋ taps an axis over eight passes. Nothing was timed inside
-Resolume, and nothing was timed on Windows.
+Those are v0.1.2's figures; v0.1.1's were 0.31, 0.51 and 2.61 ms. The punch's cost is its
+radius: ⌊R⌋ taps an axis over eight passes. Nothing was timed inside Resolume, and nothing was
+timed on Windows.
 
 ---
 
@@ -308,6 +361,20 @@ swing within a cycle.
 **The lamp swings off the frame.** A long cord swings far for the same angle. Lower Swing, or
 shorten the cord.
 
+**The lamp is kicked twice on one beat, or swings differently with a preview open.** From v0.1.2
+it shouldn't. Resolume draws the same frame again for the preview, the output and a thumbnail,
+and a later draw of a falling hit used to kick the lamp again; in the first few frames each extra
+draw also moved the plugin's clock. If you still see it, it's a bug worth reporting, with the
+host and version.
+
+**Resolume stalls for a moment when you add the effect.** From v0.1.2 it shouldn't: creating the
+effect used to run a shell command, about 3 ms of work, and now takes microseconds.
+
+**With Mix below 1, the half-transparent parts of the output come out too dark.** From v0.1.2 they
+shouldn't. A host that left blending switched on used to blend the plugin's own drawing too; the
+plugin now turns it off for its passes and hands Resolume's drawing state back exactly as it found
+it.
+
 **The picture is black and white.** Colour is Metal, and a metal sheet has no picture colour;
 Steel and Silver are close to neutral. Use Colour: Clip for a painted sheet.
 
@@ -330,15 +397,22 @@ Windows  %LOCALAPPDATA%\repousse\logs\repousse.YYYY-MM-DD.log
 ```
 
 It records the GL vendor, renderer and version at load, which pass failed if one did, and at
-frame 60 the host's clock and the unit the plugin decided it's in.
+frame 60 the host's clock and the unit the plugin decided it's in. From v0.1.2 the folder and the
+file are made when the plugin first sets up its graphics, not when Resolume creates it, and on
+macOS an apostrophe in the log's path no longer stops it being written (before, no log was written
+at all).
 
 ---
 
 ## Known limits
 
-- **Never loaded into Resolume on macOS**, and **no audio has ever reached it**: the onset
-  detector has only met the harness's synthetic spectra. Whether Resolume's bins carry the level
-  the 0.15 threshold and the ×4 gain assume is the first thing to check in a host.
+- **In Resolume, only driven through Arena's REST API**, and **no audio has ever reached it**. On
+  macOS, v0.1.2 loads in Arena 7.29 and its six presets are listed, recalled exactly and drawn as
+  stills on a test picture; nobody has watched the lamp swing in Arena's window or pressed Kick
+  there. The v0.1.2 fixes are proven by the harness, not in Resolume.
+  v0.1.2 on Windows: WINDOWS_PENDING.
+  The onset detector has only met the harness's synthetic spectra. Whether Resolume's bins carry
+  the level the 0.15 threshold and the ×4 gain assume is the first thing to check in a host.
 - **The relief is brightness.** A bright shirt is a bump whether or not it's in front of
   anything; a dark frame is a flat sheet with a lamp on it.
 - **The punch is a rounded tip on a square shank**, not a ball on a round one. The profile is the
@@ -356,7 +430,7 @@ frame 60 the host's clock and the unit the plugin decided it's in.
 - **Checked at 320 × 180 and 1280 × 720** in the harness, and only timed at 4K.
 - **Only ever run on an Apple M4 Max**, although the macOS build contains an Intel slice. On
   Windows, see the note at the top of this guide.
-- **No presets** and no OpenFX version.
+- **No Preset control**: the six presets are only in Resolume's own menu. No OpenFX version.
 - **There's a browser demo** at [repousse-demo.stoatworks-labs.com](https://repousse-demo.stoatworks-labs.com/). It's a port to a
   web page, not the plugin: the shaders run in WebGL2, the pendulum is rewritten in JavaScript,
   and there's no audio, so its kicks are the button's. The page lists what it doesn't
