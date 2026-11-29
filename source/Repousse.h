@@ -65,6 +65,13 @@ public:
 		clock.SetScaleForTest( scale );
 	}
 
+	/// The wall clock the vote measures the host's against, in seconds;
+	/// negative for the real one. See Clock::SetWallForTest.
+	void SetWallForTest( double seconds )
+	{
+		clock.SetWallForTest( seconds );
+	}
+
 	/// Negative-control hooks, a bitmask of `repousse::perturb`.
 	void SetPerturbForTest( int bits )
 	{

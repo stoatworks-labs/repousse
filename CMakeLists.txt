@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.15)
 
 project(Repousse
-    VERSION 0.1.1
+    VERSION 0.1.2
     LANGUAGES CXX
 )
 
@@ -70,6 +70,7 @@ add_library(repousse_core OBJECT
     source/StoatworksAboutParams.h
     source/Diag.h
     source/Diag.cpp
+    source/GLState.h
     source/Audio.h
     source/Audio.cpp
     source/Clock.h
@@ -84,12 +85,21 @@ add_library(repousse_core OBJECT
     source/Shaders.cpp
     source/Repousse.h
     source/Repousse.cpp
+    source/ArenaPresets.h
+    source/ArenaPresets.cpp
 )
 
 target_include_directories(repousse_core PUBLIC source)
 target_link_libraries(repousse_core PUBLIC ffgl::sdk)
 target_compile_definitions(repousse_core PUBLIC REPOUSSE_VERSION="${PROJECT_VERSION}")
 set_target_properties(repousse_core PROPERTIES POSITION_INDEPENDENT_CODE ON)
+
+# Arena-native presets (presets/arena/**.xml, built by arena_presets.py),
+# written into Resolume's preset folder on first load under a ledger keyed by
+# RP01. See source/ArenaPresets.h.
+# Anywhere but Resolume it writes nothing.
+include(cmake/ArenaPresets.cmake)
+arena_presets_embed(repousse_core "${CMAKE_CURRENT_SOURCE_DIR}/presets/arena" RP01)
 
 find_package(Threads REQUIRED)
 target_link_libraries(repousse_core PUBLIC Threads::Threads)

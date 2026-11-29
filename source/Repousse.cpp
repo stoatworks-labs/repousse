@@ -1,7 +1,10 @@
 #include "Repousse.h"
 
+#include "ArenaPresets.h"
+
 #include "Controls.h"
 #include "Diag.h"
+#include "GLState.h"
 #include "Shaders.h"
 
 //FFGLSDK.h includes every other scoped binding and omits this one (SDK
@@ -50,6 +53,18 @@ constexpr GLint kHeightFormat = GL_R32F;
 } // namespace
 
 //---------------------------------------------------------------------------
+namespace
+{
+// The preset installer logs once, from the first constructor in Resolume, which
+// can come before InitGL has opened the log: open it here (idempotent, and
+// mkdir(2) rather than a shell) rather than lose the line.
+void presetLog( const std::string& message )
+{
+	repousse::diag::init();
+	repousse::diag::info( message );
+}
+} // namespace
+
 Repousse::Repousse()
 {
 	SetMinInputs( 1 );
@@ -152,12 +167,24 @@ Repousse::Repousse()
 		SetParamGroup( i, "About" );
 
 	FFGLLog::LogToHost( "Created Repousse effect" );
-	diag::init();
+
+	//No diag::init() here. A constructor has to take microseconds: Arena 7.29
+	//constructs a plugin on one thread while it deinitialises another, and
+	//the SDK's prototype is deleted mid-instantiateGL when a constructor is
+	//slow. The old call ran a shell (`mkdir -p`, several ms, and broken by a
+	//quote in the path). The log folder is made in InitGL.
+
+	// Resolume's own preset menu: write the bundled presets into its preset
+	// folder before Arena reads it. Once per process; nothing outside Resolume.
+	stoatworks::arena_presets::installBundled( &presetLog );
 }
 
 //---------------------------------------------------------------------------
 FFResult Repousse::InitGL( const FFGLViewportStruct* vp )
 {
+	//The log, the first time any instance gets a context. Not in the
+	//constructor: see there.
+	diag::init();
 	diag::info( std::string( "GL vendor=" ) + glStringOrUnknown( GL_VENDOR ) + " renderer=" + glStringOrUnknown( GL_RENDERER )
 	            + " version=" + glStringOrUnknown( GL_VERSION ) );
 
@@ -300,10 +327,12 @@ FFResult Repousse::ProcessOpenGL( ProcessOpenGLStruct* pGL )
 	if( picture.Width == 0 || picture.Height == 0 )
 		return FF_FAIL;
 
-	//The host's viewport, before anything of ours changes it:
-	//ScopedFBOBinding restores the framebuffer binding and only that.
-	GLint hostViewport[ 4 ] = { 0, 0, 0, 0 };
-	glGetIntegerv( GL_VIEWPORT, hostViewport );
+	//Everything of the host's this draw touches, put back on every way out
+	//(GLState.h). Its viewport is also where the lit sheet lands: every pass
+	//into a buffer sizes the viewport to that buffer, and ScopedFBOBinding
+	//restores the framebuffer binding and only that.
+	const HostGLState hostState;
+	const GLint* const hostViewport = hostState.viewport;
 
 	clock.SetFloatForTest( ( perturb & perturb::kClockFloat ) != 0 );
 	clock.Update( hostTime );

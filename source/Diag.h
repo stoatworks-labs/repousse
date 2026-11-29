@@ -35,7 +35,11 @@
 namespace repousse::diag
 {
 
-/// Open the log file and record the plugin build, once per process.
+/// Open the log file and record the plugin build, once per process. Called
+/// from InitGL, never from the constructor: it makes a folder, and a
+/// constructor has to take microseconds (Arena constructs a plugin on one
+/// thread while it deinitialises another). A line logged before it is
+/// dropped.
 void init();
 
 void info( const std::string& message );

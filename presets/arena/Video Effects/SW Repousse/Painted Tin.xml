@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Preset name="Painted Tin" uniqueId="RP01" className="SW Repousse">
+  <versionInfo name="Resolume Arena" majorVersion="7" minorVersion="29" microVersion="0" revision="33052"/>
+  <RenderPass name="SW Repousse" type="DryWetEffect" uniqueTypeId="RP01" uniqueId="4186207457918" baseType="DryWetEffect">
+    <Params name="Params">
+    </Params>
+    <RenderPass name="SW Repousse" type="FFGLEffect" uniqueTypeId="RP01" uniqueId="5086673097442" baseType="Effect" dwType="Effect">
+      <Params name="Params">
+        <ParamRange name="Depth" T="DOUBLE" default="0.25" value="0.2">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <Param name="Invert" T="BOOL" default="0" value="0"/>
+        <ParamRange name="Punch Radius" T="DOUBLE" default="0.25" value="0.19">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Smooth" T="DOUBLE" default="0.3333333432674408" value="0.333">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamChoice name="Metal" T="FLOAT" default="0" value="0" storeChoices="0"/>
+        <ParamRange name="Roughness" T="DOUBLE" default="0.5" value="0.4">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Patina" T="DOUBLE" default="0.6000000238418579" value="0.5">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamChoice name="Colour" T="FLOAT" default="0" value="1" storeChoices="0"/>
+        <ParamRange name="Lamp X" T="DOUBLE" default="0.30000001192092896" value="0.3">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Lamp Y" T="DOUBLE" default="0.75" value="0.75">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Lamp Height" T="DOUBLE" default="0.25" value="0.3">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Intensity" T="DOUBLE" default="0.44999998807907104" value="0.6">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Ambient" T="DOUBLE" default="0.11999999731779099" value="0.25">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Shadows" T="DOUBLE" default="1" value="1">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Cord Length" T="DOUBLE" default="0.25" value="0.25">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Damping" T="DOUBLE" default="0.05000000074505806" value="0.05">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Swing" T="DOUBLE" default="0.4000000059604645" value="0.4">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+      </Params>
+      <FFGLPlugin name="FFGLPlugin" uniqueId="RP01"/>
+    </RenderPass>
+  </RenderPass>
+</Preset>

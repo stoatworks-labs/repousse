@@ -27,6 +27,8 @@
 #                               model's own position
 #                   --clock     a six-day millisecond host clock swings the
 #                               lamp as a fresh seconds one does
+#                   --handover  the frame the voted clock hands over from the
+#                               wall to the host steps one frame, not a jump
 #                   --names     nothing a host will silently truncate
 #   physics       every rendering check, at TWO rasters: 320x180, which is
 #                 what CI renders at, and 1280x720. Each is measured out of
@@ -44,7 +46,14 @@
 #                   --prime     loud audio from frame 0 does not kick
 #                   --resize    a resize mid-run keeps the lamp swinging and
 #                               leaves no stale buffer
+#                   --repeats   every frame drawn three times at one host
+#                               time is the picture drawn once, bit for bit,
+#                               under the harness's clock and Arena's
+#                   --glstate   the host's GL state survives every draw
 #                   --negative  every one of those FAILS on a perturbed model
+#   constructor   the first constructor takes microseconds and touches no
+#                 disk (Arena deletes the SDK's prototype mid-instantiate
+#                 when it is slow); the log folder arrives at InitGL.
 #   pipe          the fleet's --pipe contract: whole frames only, a cue naming
 #                 no control refused, and exit 1 -- not a silent 0, not a
 #                 SIGPIPE 141 -- on a failed render or a closed stdout.
@@ -145,7 +154,7 @@ else
 	fail "tools/f0.py --check"
 	printf '%s\n' "$out" | sed 's/^/      /'
 fi
-for check in controls profile detector model clock names negative-offline; do
+for check in controls profile detector model clock handover names negative-offline; do
 	if out=$("$RPTEST" --$check 2>&1); then
 		# The negative controls' verdict, not the OFFLINE banner after it.
 		summary=$( printf '%s\n' "$out" | grep -E '^negative:' | tail -1 )
@@ -159,7 +168,7 @@ done
 
 for size in 320x180 1280x720; do
 	step "physics at $size"
-	for check in lambert specular fresnel shadow punch pendulum prime resize negative; do
+	for check in lambert specular fresnel shadow punch pendulum prime resize repeats glstate negative; do
 		if out=$("$RPTEST" --$check --size $size 2>&1); then
 			pass "rptest --$check: $( printf '%s\n' "$out" | grep -v '^$' | grep -v 'checks,' | tail -1 )"
 		else
@@ -168,6 +177,18 @@ for size in 320x180 1280x720; do
 		fi
 	done
 done
+
+#---------------------------------------------------------------------------
+# The constructor, in a process of its own: it has to be the first Repousse
+# the process makes.
+#---------------------------------------------------------------------------
+step "constructor"
+if out=$("$RPTEST" --construct --size 320x180 2>&1); then
+	pass "$( printf '%s\n' "$out" | grep '^construct:' | sed 's/  ok$//' )"
+else
+	fail "rptest --construct"
+	printf '%s\n' "$out" | sed 's/^/      /'
+fi
 
 #---------------------------------------------------------------------------
 # --pipe, in the fleet's frame format.
@@ -319,6 +340,22 @@ if [ "$(uname)" = "Darwin" ] && [ -d "$BUNDLE" ]; then
 	else
 		printf '   skipped: oxbow not built at %s\n' "$OXBOW"
 	fi
+fi
+
+# ---------------------------------------------------------------------------
+# Arena presets: the XML compiled into the plugin (presets/arena/**.xml) must be
+# what presets/arena.json says, built by the fleet kit in
+# stoatworks-backend/resolume-presets. The kit lives outside this repo, so a
+# machine without the backend checkout skips the check.
+# ---------------------------------------------------------------------------
+step "Arena presets"
+KIT="${ARENA_PRESETS_KIT:-$HOME/Projects/infrastructure/stoatworks-backend/resolume-presets/arena_presets.py}"
+if [[ ! -f "$KIT" ]]; then
+	printf '   skipped: no kit at %s -- presets/arena/**.xml is UNCHECKED\n' "$KIT"
+elif python3 "$KIT" build . --check >/dev/null 2>&1; then
+	pass "presets/arena/**.xml agrees with presets/arena.json"
+else
+	fail "presets/arena/**.xml is stale: run $KIT build ."
 fi
 
 printf '\n'

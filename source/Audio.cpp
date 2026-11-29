@@ -30,6 +30,16 @@ double OnsetDetector::Update( const float* bins, int binCount, double now, bool 
 		last                   = now;
 		primed                 = true;
 	}
+	else if( now <= last )
+	{
+		//A second call at the instant of the last one: Resolume drawing the
+		//same instant again for the preview, the output or a thumbnail. It
+		//changes nothing and kicks nothing. Run through, it would leave the
+		//baseline where the first draw moved it and the flux equal to
+		//itself, and `flux >= lastFlux` would pass on the equality: a third
+		//draw of a falling hit kicked again.
+		return 0.0;
+	}
 
 	const double dt = std::max( 0.0, now - last );
 	last            = now;

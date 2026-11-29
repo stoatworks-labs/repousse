@@ -1,0 +1,146 @@
+{
+  "SW Repousse": {
+    "kind": "effect",
+    "uid": "RP01",
+    "keep": [
+      "Audio",
+      "Mix",
+      "Show Height",
+      "Opacity"
+    ],
+    "presets": [
+      {
+        "name": "Raking Brass",
+        "params": {
+          "Metal": "Brass",
+          "Colour": "Metal",
+          "Depth": 0.3,
+          "Punch Radius": 0.25,
+          "Smooth": 0.333,
+          "Roughness": 0.55,
+          "Patina": 0.5,
+          "Lamp X": 0.08,
+          "Lamp Y": 0.55,
+          "Lamp Height": 0.18,
+          "Intensity": 0.45,
+          "Ambient": 0.1,
+          "Invert": false,
+          "Shadows": 1.0,
+          "Cord Length": 0.25,
+          "Damping": 0.05,
+          "Swing": 0.4
+        }
+      },
+      {
+        "name": "Silver Coin",
+        "params": {
+          "Metal": "Silver",
+          "Colour": "Metal",
+          "Depth": 0.15,
+          "Punch Radius": 0.125,
+          "Smooth": 0.333,
+          "Roughness": 0.45,
+          "Patina": 0.35,
+          "Lamp X": 0.5,
+          "Lamp Y": 0.65,
+          "Lamp Height": 0.5,
+          "Intensity": 0.3,
+          "Ambient": 0.1,
+          "Invert": false,
+          "Shadows": 1.0,
+          "Cord Length": 0.25,
+          "Damping": 0.05,
+          "Swing": 0.4
+        }
+      },
+      {
+        "name": "Old Gold",
+        "params": {
+          "Metal": "Gold",
+          "Colour": "Metal",
+          "Depth": 0.5,
+          "Punch Radius": 0.5,
+          "Smooth": 0.5,
+          "Roughness": 0.6,
+          "Patina": 0.9,
+          "Lamp X": 0.4,
+          "Lamp Y": 0.7,
+          "Lamp Height": 0.3,
+          "Intensity": 0.55,
+          "Ambient": 0.15,
+          "Invert": false,
+          "Shadows": 1.0,
+          "Cord Length": 0.25,
+          "Damping": 0.05,
+          "Swing": 0.4
+        }
+      },
+      {
+        "name": "Painted Tin",
+        "params": {
+          "Metal": "Copper",
+          "Colour": "Clip",
+          "Depth": 0.2,
+          "Punch Radius": 0.19,
+          "Smooth": 0.333,
+          "Roughness": 0.4,
+          "Patina": 0.5,
+          "Lamp X": 0.3,
+          "Lamp Y": 0.75,
+          "Lamp Height": 0.3,
+          "Intensity": 0.6,
+          "Ambient": 0.25,
+          "Invert": false,
+          "Shadows": 1.0,
+          "Cord Length": 0.25,
+          "Damping": 0.05,
+          "Swing": 0.4
+        }
+      },
+      {
+        "name": "Long Cord Steel",
+        "params": {
+          "Metal": "Steel",
+          "Colour": "Metal",
+          "Depth": 0.25,
+          "Punch Radius": 0.25,
+          "Smooth": 0.333,
+          "Roughness": 0.45,
+          "Patina": 0.4,
+          "Lamp X": 0.5,
+          "Lamp Y": 0.6,
+          "Lamp Height": 0.25,
+          "Intensity": 0.6,
+          "Ambient": 0.15,
+          "Invert": false,
+          "Shadows": 1.0,
+          "Cord Length": 1.0,
+          "Damping": 0.02,
+          "Swing": 0.3
+        }
+      },
+      {
+        "name": "Debossed Copper",
+        "params": {
+          "Metal": "Copper",
+          "Colour": "Metal",
+          "Depth": 0.35,
+          "Punch Radius": 0.3,
+          "Smooth": 0.333,
+          "Roughness": 0.45,
+          "Patina": 0.75,
+          "Lamp X": 0.3,
+          "Lamp Y": 0.75,
+          "Lamp Height": 0.25,
+          "Intensity": 0.5,
+          "Ambient": 0.12,
+          "Invert": true,
+          "Shadows": 1.0,
+          "Cord Length": 0.25,
+          "Damping": 0.05,
+          "Swing": 0.4
+        }
+      }
+    ]
+  }
+}

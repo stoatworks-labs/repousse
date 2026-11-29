@@ -24,6 +24,12 @@
 	loudest onset there has ever been, and the lamp is kicked on every clip
 	trigger. Priming sets the baseline to the instantaneous value and the
 	envelope to zero. A dt of zero is a frame with no release, never a snap.
+
+	**A repeat call is not a frame.** Resolume draws each instant two or more
+	times (the preview, the output, the thumbnails) at the same host time; a
+	call whose `now` has not moved past the last one's changes nothing and
+	returns 0, so the kicks are the same however many times an instant is
+	drawn (`rptest --detector`, `--repeats`).
 */
 namespace repousse
 {
