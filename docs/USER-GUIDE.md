@@ -34,7 +34,7 @@ predicts; the block at the bottom right throws its shadow away from the lamp.*
 > listed, each recalls exactly, and each was drawn there as a still on a test picture, never
 > watched moving. The fleet's own test host, `oxbow`, has run it for 120 frames. **No audio has
 > ever reached it** outside the harness's synthetic spectra.
-> On Windows, a build of v0.1.0's source loads, registers and renders in Resolume Arena 7.27.1, with every control matching what the plugin declares, on software rendering (win-lab, Mesa llvmpipe, no GPU), so that says nothing about a GPU. Cord Length, Damping and Swing couldn't be shown acting there, because the gate's picture is a still and it never presses Kick, and a pendulum nobody pushes hangs still; the harness's `--pendulum` check measures all three from the picture. v0.1.2 on Windows: WINDOWS_PENDING.
+> On Windows, a build of v0.1.0's source loads, registers and renders in Resolume Arena 7.27.1, with every control matching what the plugin declares, on software rendering (win-lab, Mesa llvmpipe, no GPU), so that says nothing about a GPU. Cord Length, Damping and Swing couldn't be shown acting there, because the gate's picture is a still and it never presses Kick, and a pendulum nobody pushes hangs still; the harness's `--pendulum` check measures all three from the picture. v0.1.2 on Windows: Arena 7.27.1 on win-lab (Mesa llvmpipe) loaded it with every control as declared and listed and recalled all 6 presets exactly; the gate passed 8 checks, and its one failure was controls that can't act on its single still picture (1 skipped).
 > Try it on a spare layer before you put it in a show.
 >
 > This codebase was created with AI assistance, directed and reviewed by a human author.
@@ -410,7 +410,7 @@ at all).
   macOS, v0.1.2 loads in Arena 7.29 and its six presets are listed, recalled exactly and drawn as
   stills on a test picture; nobody has watched the lamp swing in Arena's window or pressed Kick
   there. The v0.1.2 fixes are proven by the harness, not in Resolume.
-  v0.1.2 on Windows: WINDOWS_PENDING.
+  v0.1.2 on Windows: Arena 7.27.1 on win-lab (Mesa llvmpipe) loaded it with every control as declared and listed and recalled all 6 presets exactly; the gate passed 8 checks, and its one failure was controls that can't act on its single still picture (1 skipped).
   The onset detector has only met the harness's synthetic spectra. Whether Resolume's bins carry
   the level the 0.15 threshold and the ×4 gain assume is the first thing to check in a host.
 - **The relief is brightness.** A bright shirt is a bump whether or not it's in front of

@@ -13,7 +13,7 @@ for v0.1.2" in the traps: one kick a beat however many times a frame is drawn, t
 fleet's repeat guard and a seamless hand-over in the clock, the host's GL state given
 back, and a constructor that runs no shell. On macOS Resolume has only driven it
 through its REST API (the presets).
-v0.1.2 on Windows: WINDOWS_PENDING.
+v0.1.2 on Windows: Arena 7.27.1 on win-lab (Mesa llvmpipe) loaded it with every control as declared and listed and recalled all 6 presets exactly; the gate passed 8 checks, and its one failure was controls that can't act on its single still picture (1 skipped).
 
 `CLAUDE.md` is the command reference — build, install, verify. This file is the
 *why*: read it before touching the punch, the lamp's law, the shadow march or the
@@ -523,7 +523,7 @@ Render cost, same method:
   Querry's alloy are one measurement each; other datasets in the same database give
   silver 0.95–0.98 and copper 0.93–0.96 in red. The plugin's numbers are those
   datasets' numbers, computed as `tools/f0.py` states, not a measurement of any sheet.
-- **Windows:** On Windows it has: a build of v0.1.0's source (the release workflow's DLL at 844d25d) loads, registers and renders in Resolume Arena 7.27.1 on software rendering (win-lab, Mesa llvmpipe, no GPU, 2026-09-24), with all 27 host controls matching the declaration, and Arena's log stays clean: 8 of the fleet Arena gate's 9 checks. The ninth, controls, read Cord Length, Damping and Swing dead, because the gate holds a still picture and never presses Kick, and a pendulum nobody pushes hangs still whatever its cord, damping and swing; the harness's `--pendulum` and `--resize` checks measure all three from the picture. The Audio input was skipped: win-lab has no sound device. Software rendering says nothing about a GPU or about speed. v0.1.2 on Windows: WINDOWS_PENDING.
+- **Windows:** On Windows it has: a build of v0.1.0's source (the release workflow's DLL at 844d25d) loads, registers and renders in Resolume Arena 7.27.1 on software rendering (win-lab, Mesa llvmpipe, no GPU, 2026-09-24), with all 27 host controls matching the declaration, and Arena's log stays clean: 8 of the fleet Arena gate's 9 checks. The ninth, controls, read Cord Length, Damping and Swing dead, because the gate holds a still picture and never presses Kick, and a pendulum nobody pushes hangs still whatever its cord, damping and swing; the harness's `--pendulum` and `--resize` checks measure all three from the picture. The Audio input was skipped: win-lab has no sound device. Software rendering says nothing about a GPU or about speed. v0.1.2 on Windows: Arena 7.27.1 on win-lab (Mesa llvmpipe) loaded it with every control as declared and listed and recalled all 6 presets exactly; the gate passed 8 checks, and its one failure was controls that can't act on its single still picture (1 skipped).
 - **Footage has only been seen through `--pipe`** (the project video, on Resolume's bundled
   demo clips): a dark clip is a flat sheet with the lamp's pool, and a painted sheet (Colour:
   Clip) is as dark as its clip — the first take put the dancers-on-black clip through Clip

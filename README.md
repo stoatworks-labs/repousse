@@ -8,7 +8,7 @@
 > can fail. In Resolume on macOS it's only been driven through Arena's REST API: v0.1.2 loads in
 > Arena 7.29, and its six presets are listed, recalled exactly and drawn there as stills on a
 > test picture, never watched moving. On Windows a build of v0.1.0's source has run in Resolume
-> Arena 7.27.1, on software rendering; v0.1.2 on Windows: WINDOWS_PENDING. The numbers are
+> Arena 7.27.1, on software rendering; v0.1.2 on Windows: Arena 7.27.1 on win-lab (Mesa llvmpipe) loaded it with every control as declared and listed and recalled all 6 presets exactly; the gate passed 8 checks, and its one failure was controls that can't act on its single still picture (1 skipped). The numbers are
 > under [Status](#status).
 
 Your clip hammered into a sheet of metal and lit by a lamp on a swinging cord, as an FFGL
@@ -240,7 +240,7 @@ ninth, controls, read Cord Length, Damping and Swing as dead, because the gate h
 picture and never presses Kick, and a pendulum nobody pushes hangs still whatever its cord,
 damping and swing. The harness's `--pendulum` and `--resize` checks measure all three from
 the picture. The Audio input was skipped, as win-lab hasn't got a sound device. Software
-rendering says nothing about a GPU or about speed. v0.1.2 on Windows: WINDOWS_PENDING.
+rendering says nothing about a GPU or about speed. v0.1.2 on Windows: Arena 7.27.1 on win-lab (Mesa llvmpipe) loaded it with every control as declared and listed and recalled all 6 presets exactly; the gate passed 8 checks, and its one failure was controls that can't act on its single still picture (1 skipped).
 
 There's no OpenFX port, and no Preset control: the six presets are only in Resolume's own
 menu. There is a
